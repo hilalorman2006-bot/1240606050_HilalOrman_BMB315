@@ -1,0 +1,17 @@
+/* Üst bölüm, alt bölüm ve genel yerleşim */
+.site-header { background: var(--brown-300); border-bottom: 3px solid var(--brown-500); }
+.site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 0; flex-wrap: wrap; }
+.brand { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--ink); text-decoration: none; }
+.main-nav ul { display: flex; gap: .5rem; list-style: none; margin: 0; padding: 0; align-items: center; flex-wrap: wrap; }
+.main-nav a, .main-nav button.link {
+  display: inline-block; padding: .5rem .9rem; border-radius: var(--radius);
+  color: var(--ink); text-decoration: none; font: inherit; font-weight: 600;
+  background: transparent; border: 0; cursor: pointer; min-height: 44px;
+}
+.main-nav a:hover, .main-nav button.link:hover, .main-nav a.active { background: var(--brown-100); }
+.user-chip { font-size: .9rem; color: var(--ink-soft); }
+.site-footer { background: var(--brown-700); color: var(--accent-ink); padding: 1.5rem 0; font-size: .95rem; }
+.site-footer p { margin: 0 0 .3rem; }
+.page-head { margin-bottom: 1.5rem; }
+.page-head p { color: var(--ink-soft); max-width: 60ch; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
