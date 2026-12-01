@@ -1,0 +1,19 @@
+/* Duyarlı tasarım */
+@media (max-width: 900px) {
+  .booking { grid-template-columns: 1fr; }
+  .detail { grid-template-columns: 200px 1fr; }
+}
+@media (max-width: 640px) {
+  .site-header__inner { flex-direction: column; align-items: flex-start; }
+  .detail { grid-template-columns: 1fr; }
+  .poster--wide { min-height: 160px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .seat { width: 28px; height: 28px; font-size: .6rem; }
+  .seat-row, .seat-map { gap: .25rem; }
+  .row-label { width: 1.1rem; }
+  .day-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .4rem; }
+  .day-tab { white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
