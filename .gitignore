@@ -1,0 +1,15 @@
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+dist/
+build/
+bin/
+obj/
+# Ortam değişkenleri ve gizli bilgiler
+.env
+.env.*
+# Editör / işletim sistemi
+.vscode/
+.idea/
+.DS_Store
+*.log
+*.zip
