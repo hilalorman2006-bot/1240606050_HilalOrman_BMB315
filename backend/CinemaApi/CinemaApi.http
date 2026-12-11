@@ -1,0 +1,63 @@
+### Örnek istekler (VS Code "REST Client" eklentisi veya Visual Studio ile çalışır)
+@host = http://localhost:5000
+
+### 1) Kayıt (201)
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "name": "Test Kullanıcı", "email": "test@example.com", "password": "Test1234" }
+
+### 2) Giriş (200) – dönen "token" değerini aşağıdaki @token satırına yapıştırın
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "admin@example.com", "password": "Admin123!" }
+
+###
+@token = BURAYA_TOKEN_YAPISTIRIN
+
+### 3) Ben kimim (200 / token yoksa 401)
+GET {{host}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### 4) Filmler (200)
+GET {{host}}/api/movies
+
+### 5) Film ekle – Admin (201) / User token'ı ile 403 / token yoksa 401
+POST {{host}}/api/movies
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "title": "Yeni Film", "genre": "Dram", "duration": 100, "rating": "Genel", "synopsis": "Deneme film özeti.", "color": "#b08a5f" }
+
+### 6) Film güncelle (200 / 404)
+PUT {{host}}/api/movies/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "title": "Gece Yarısı Treni", "genre": "Gerilim", "duration": 120, "rating": "13+", "synopsis": "Güncellenmiş film özeti.", "color": "#8c5a2b" }
+
+### 7) Film sil (204 / 404 / 409)
+DELETE {{host}}/api/movies/7
+Authorization: Bearer {{token}}
+
+### 8) Seanslar (200)
+GET {{host}}/api/showtimes?movieId=1
+
+### 9) Seans detayı – dolu koltuklar ve fiyatlar (200 / 404)
+GET {{host}}/api/showtimes/1
+
+### 10) Rezervasyon yap – giriş gerekir (201 / 400 / 404 / 409)
+POST {{host}}/api/reservations
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "showtimeId": 1, "seats": [ { "row": "A", "number": 1, "ticketType": "Full" }, { "row": "A", "number": 2, "ticketType": "Student" } ] }
+
+### 11) Rezervasyonlarım (200)
+GET {{host}}/api/reservations/mine
+Authorization: Bearer {{token}}
+
+### 12) Rezervasyon iptal (204 / 403 / 404)
+DELETE {{host}}/api/reservations/1
+Authorization: Bearer {{token}}
