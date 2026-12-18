@@ -13,3 +13,6 @@ obj/
 .DS_Store
 *.log
 *.zip
+!.env.example
+!.env.example
+!.env.example

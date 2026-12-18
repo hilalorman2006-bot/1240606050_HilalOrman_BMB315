@@ -1,0 +1,77 @@
+### Örnek istekler (VS Code "REST Client" eklentisi veya Visual Studio ile çalışır)
+@host = http://localhost:5000
+
+### 1) Giriş (200) – dönen "token" değerini @token satırına yapıştırın
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "admin@example.com", "password": "Admin123!" }
+
+###
+@token = BURAYA_TOKEN_YAPISTIRIN
+
+### ---------- ASAMA 6: LİSTE İŞLEMLERİ ----------
+
+### Sayfalı film listesi (varsayılan: page=1, pageSize=10, sort=title, order=asc)
+GET {{host}}/api/movies
+
+### Arama
+GET {{host}}/api/movies?search=kahve
+
+### Tür filtresi + sıralama + sayfalama
+GET {{host}}/api/movies?genre=Dram&sort=duration&order=desc&page=1&pageSize=2
+
+### Arama + filtre birlikte
+GET {{host}}/api/movies?search=son&genre=Dram&page=1&pageSize=6
+
+### Geçersiz sayfa boyutu → 400
+GET {{host}}/api/movies?pageSize=500
+
+### Geçersiz sıralama alanı → 400
+GET {{host}}/api/movies?sort=password
+
+### Rezervasyonlarım, sayfalı (200)
+GET {{host}}/api/reservations/mine?page=1&pageSize=5
+Authorization: Bearer {{token}}
+
+### Tüm rezervasyonlar, sayfalı – yalnızca Admin (200 / User ile 403)
+GET {{host}}/api/reservations?page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### ---------- ASAMA 5: GÜVENLİK TESTLERİ ----------
+
+### XSS denemesi: HTML etiketi içeren film → 400
+POST {{host}}/api/movies
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "title": "<script>alert(1)</script>", "genre": "Dram", "duration": 100, "rating": "Genel", "synopsis": "Deneme film özeti.", "color": "#b08a5f" }
+
+### Geçersiz tür → 400
+POST {{host}}/api/movies
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "title": "Test Film", "genre": "Hacker", "duration": 100, "rating": "Genel", "synopsis": "Deneme film özeti.", "color": "#b08a5f" }
+
+### Geçersiz süre → 400
+POST {{host}}/api/movies
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "title": "Test Film", "genre": "Dram", "duration": 99999, "rating": "Genel", "synopsis": "Deneme film özeti.", "color": "#b08a5f" }
+
+### SQL Injection denemesi: düz metin olarak aranır, hata/veri sızıntısı olmaz (200, boş liste)
+GET {{host}}/api/movies?search=' OR 1=1 --
+
+### Token olmadan korumalı uç nokta → 401
+POST {{host}}/api/movies
+Content-Type: application/json
+
+{ "title": "Test Film", "genre": "Dram", "duration": 100, "rating": "Genel", "synopsis": "Deneme film özeti.", "color": "#b08a5f" }
+
+### Kayıt: zayıf şifre → 400
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "name": "Test", "email": "test@example.com", "password": "abc" }

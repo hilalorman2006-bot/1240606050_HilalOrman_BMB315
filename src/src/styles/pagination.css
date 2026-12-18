@@ -1,0 +1,16 @@
+/* Sayfalama, sıralama ve bilgi mesajları */
+.pagination { display: flex; align-items: center; justify-content: center; gap: .75rem; flex-wrap: wrap; margin-top: 2rem; }
+.pagination__list { display: flex; gap: .35rem; list-style: none; margin: 0; padding: 0; align-items: center; }
+.pagination__page {
+  min-width: 44px; min-height: 44px; border-radius: var(--radius); border: 2px solid var(--line);
+  background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer;
+}
+.pagination__page:hover { background: var(--brown-100); }
+.pagination__page[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.pagination__gap { padding: 0 .25rem; color: var(--ink-soft); }
+.result-info { color: var(--ink-soft); margin: 0 0 1rem; }
+.notice { padding: .7rem 1rem; border-radius: var(--radius); background: #f1dfc2; border-left: 4px solid var(--accent); margin-bottom: 1rem; font-size: .95rem; }
+.loading { opacity: .55; transition: opacity .15s; }
+@media (max-width: 640px) {
+  .pagination__list { order: 3; width: 100%; justify-content: center; }
+}

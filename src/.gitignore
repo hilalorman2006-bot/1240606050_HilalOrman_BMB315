@@ -1,0 +1,20 @@
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+dist/
+build/
+bin/
+obj/
+# Gizli bilgiler: .env dosyaları Git'e girmez, yalnızca örnek dosyalar girer
+.env
+.env.*
+!.env.example
+secrets.json
+appsettings.Production.json
+appsettings.*.local.json
+# Editör / işletim sistemi
+.vscode/
+.idea/
+.vs/
+.DS_Store
+*.log
+*.zip
